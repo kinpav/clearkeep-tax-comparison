@@ -1,0 +1,84 @@
+{
+  "countryCode": "AL",
+  "countryName": "Albania",
+  "flag": "🇦🇱",
+  "taxYear": 2026,
+  "currency": "ALL",
+  "locale": "sq-AL",
+  "localPerEUR": 98.2,
+  "exchangeRate": {
+    "asOf": "2026-07-10",
+    "sourceId": "al_fx",
+    "note": "Reference planning rate; local-currency results are authoritative for threshold tests."
+  },
+  "ruleVersion": "AL-2026-1",
+  "schemes": [
+    {
+      "id": "al_individual_business",
+      "localName": "Person fizik i vetëpunësuar",
+      "displayName": "Self-employed individual",
+      "category": "Self-employed",
+      "description": "An individual business taxed on net business income with minimum self-employed social and health contributions.",
+      "strategy": "self_employed_profit_tax",
+      "confidence": "medium",
+      "rankable": true,
+      "headlineRateLabel": "15% business-income tax",
+      "verifiedAt": "2026-07-12",
+      "eligibility": {
+        "status": "eligible",
+        "warnings": ["Professional-service income can be reclassified as employment where anti-avoidance conditions are met."]
+      },
+      "parameters": {
+        "profitTaxRate": 0.15,
+        "selfEmployedSocialAnnualLocal": 138000,
+        "selfEmployedHealthAnnualLocal": 40800
+      },
+      "accounting": {"lowAnnualLocal": 72000, "defaultAnnualLocal": 120000, "highAnnualLocal": 180000, "vatSurchargeAnnualLocal": 48000},
+      "annualComplianceLocal": 24000,
+      "registrationCostLocal": 10000,
+      "vat": {"thresholdLocal": 10000000, "standardRate": 0.2, "warning": "VAT registration applies above ALL 10m rolling turnover; exported B2B services require a place-of-supply review."},
+      "assumptions": ["All entered work costs are documented and deductible.", "Minimum contribution bases are used.", "The engagement remains genuine independent business income."],
+      "limitations": ["The model does not determine employment reclassification from contract facts.", "Municipal and fiscalization costs are represented by a recurring estimate."],
+      "sourceIds": ["al_income", "al_min_wage", "al_contrib", "al_vat", "al_classification"]
+    },
+    {
+      "id": "al_shpk",
+      "localName": "Shoqëri me përgjegjësi të kufizuar (SHPK)",
+      "displayName": "SHPK limited company",
+      "category": "Limited company",
+      "description": "A one-owner limited company using minimum owner-manager payroll and distributing residual profit as dividends.",
+      "strategy": "company_salary_dividend",
+      "confidence": "medium",
+      "rankable": true,
+      "headlineRateLabel": "0% / 15% profit tax + 8% dividend tax",
+      "verifiedAt": "2026-07-12",
+      "eligibility": {"status": "eligible", "warnings": ["Owner-manager payroll treatment should be confirmed for the actual administrator mandate."]},
+      "parameters": {
+        "corporateZeroRevenueLimitLocal": 14000000,
+        "corporateRateBelowLimit": 0,
+        "corporateRateAboveLimit": 0.15,
+        "dividendRate": 0.08,
+        "monthlyGrossSalaryLocal": 50000,
+        "employerContributionRate": 0.184,
+        "employeeContributionRate": 0.112,
+        "salaryIncomeTaxRate": 0
+      },
+      "accounting": {"lowAnnualLocal": 120000, "defaultAnnualLocal": 180000, "highAnnualLocal": 300000, "vatSurchargeAnnualLocal": 60000, "payrollSurchargeAnnualLocal": 36000},
+      "annualComplianceLocal": 48000,
+      "registrationCostLocal": 35000,
+      "vat": {"thresholdLocal": 10000000, "standardRate": 0.2, "warning": "VAT registration applies above ALL 10m rolling turnover; cross-border services may still require filings."},
+      "assumptions": ["The owner receives the modeled minimum salary for twelve months.", "All distributable after-tax profit is paid as a dividend.", "Recurring-year ranking excludes formation cost."],
+      "limitations": ["The 0% profit-tax threshold and professional-service treatment should be confirmed for the chosen activity code.", "No retained earnings or interim-distribution timing is modeled."],
+      "sourceIds": ["al_income", "al_dividend", "al_min_wage", "al_vat"]
+    }
+  ],
+  "sources": [
+    {"id":"al_income","title":"Income tax / profit tax rates","issuingBody":"Albanian Tax Administration","url":"https://www.tatime.gov.al/c/4/96/107/tatimi-mbi-te-ardhurat","accessedDate":"2026-07-12","supports":"0% up to ALL 14m and 15% above; deductible-cost rules."},
+    {"id":"al_dividend","title":"Tax deducted at source","issuingBody":"Albanian Tax Administration","url":"https://www.tatime.gov.al/c/5/78/93/tatimi-ne-burim","accessedDate":"2026-07-12","supports":"8% dividend withholding rate."},
+    {"id":"al_min_wage","title":"Minimum and maximum salary from 1 January 2026","issuingBody":"Albanian Tax Administration","url":"https://www.tatime.gov.al/d/8/45/45/1914/nga-1-janari-2026-rritet-paga-minimale-dhe-maksimale","effectiveDate":"2026-01-01","accessedDate":"2026-07-12","supports":"ALL 50,000 monthly minimum and ALL 186,416 contribution maximum."},
+    {"id":"al_contrib","title":"Mandatory social and health contribution collection","issuingBody":"Albanian Tax Administration","url":"https://www.tatime.gov.al/eng/d/8/45/0/104/on-the-changes-made-to-the-law-no9136-dated-11092013-on-the-collection-of-mandatory-contributions-of-social-security-and-health-insurance-in-the-republic-of-albania-as-amended-by-the-constitutional-court-decision-no-60-dated-09-19-2016","accessedDate":"2026-07-12","supports":"Self-employed 23% social and 3.4% health calculation structure; base updated by 2026 minimum wage source."},
+    {"id":"al_vat","title":"Value added tax","issuingBody":"Albanian Tax Administration","url":"https://www.tatime.gov.al/c/4/96/110/tatimi-mbi-vleren-e-shtuar","accessedDate":"2026-07-12","supports":"ALL 10m rolling registration threshold."},
+    {"id":"al_classification","title":"Self-employed income classification for 2025 filing","issuingBody":"Albanian Tax Administration","url":"https://www.tatime.gov.al/d/8/45/45/1938/te-vetepunesuarit-dhe-klasifikimi-i-te-ardhurave-fare-duhet-te-deklarohet-per-vitin-2025","accessedDate":"2026-07-12","supports":"Employment reclassification warning for dependent client relationships."},
+    {"id":"al_fx","title":"Exchange-rate assumption","issuingBody":"ClearKeep research assumption","url":"https://www.bankofalbania.org/Markets/Official_exchange_rate/","accessedDate":"2026-07-12","supports":"Reference EUR/ALL conversion; user-facing sensitivity warning."}
+  ]
+}
